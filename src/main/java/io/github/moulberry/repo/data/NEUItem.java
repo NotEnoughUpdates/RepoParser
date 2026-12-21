@@ -20,7 +20,6 @@ public class NEUItem {
     @SerializedName("internalname")
     @NEUId String skyblockItemId;
     String crafttext;
-    String clickcommand;
     String modver;
     String infoType;
     List<String> info;
@@ -34,9 +33,6 @@ public class NEUItem {
 	@SerializedName("breakingpower")
 	int breakingPower;
 
-    @SerializedName("recipe")
-    @Getter(value = AccessLevel.PRIVATE)
-    NEURecipe singletonRecipe = null;
     @SerializedName("recipes")
     @Getter(value = AccessLevel.PRIVATE)
     List<NEURecipe> recipeList = new ArrayList<>();
@@ -53,10 +49,8 @@ public class NEUItem {
         if (recipes == null) {
             synchronized (this) {
                 if (recipes == null) {
-                    List<NEURecipe> newRecipes = new ArrayList<>(recipeList.size() + (singletonRecipe == null ? 0 : 1));
+                    List<NEURecipe> newRecipes = new ArrayList<>(recipeList.size());
                     newRecipes.addAll(recipeList);
-                    if (singletonRecipe != null)
-                        newRecipes.add(singletonRecipe);
                     recipes = newRecipes;
                     for (NEURecipe recipe : recipes) {
                         recipe.fillItemInfo(this);
