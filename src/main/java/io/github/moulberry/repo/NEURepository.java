@@ -41,6 +41,7 @@ public final class NEURepository {
                             .registerSubtype(NEUMobDropRecipe.class, "drops")
                             .registerSubtype(NEUNpcShopRecipe.class, "npc_shop")
                             .registerSubtype(NEUKatUpgradeRecipe.class, "katgrade")
+                            .registerSubtype(NEUBrewingRecipe.class, "brewing")
                             .setFallbackType(NEUUnknownRecipe.class)
                             .setDefaultTypeTag("crafting")
             )
